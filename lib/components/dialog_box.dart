@@ -3,7 +3,14 @@ import 'package:flutter_todo/components/my_button.dart';
 
 class DialogModel extends StatelessWidget {
   final controler;
-  const DialogModel({super.key, required this.controler});
+  VoidCallback onSave;
+  VoidCallback onCancel;
+
+  DialogModel(
+      {super.key,
+      required this.controler,
+      required this.onCancel,
+      required this.onSave});
 
   @override
   Widget build(BuildContext context) {
@@ -20,11 +27,11 @@ class DialogModel extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              MyButton(text: 'Save', onPressed: () {}),
+              MyButton(text: 'Save', onPressed: onSave),
               const SizedBox(
                 width: 3,
               ),
-              MyButton(text: 'Cancel', onPressed: () {})
+              MyButton(text: 'Cancel', onPressed: onCancel)
             ],
           )
         ]),
