@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_todo/components/dialog_box.dart';
 import 'package:flutter_todo/components/todo_Items.dart';
+import 'package:flutter_todo/data/database.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 class HomePage extends StatefulWidget {
   HomePage({super.key});
@@ -10,21 +12,24 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  final _myBox = Hive.box('myBox');
+  TodoDataBase db = TodoDataBase();
   final _controler = TextEditingController();
-  List todoList = [
-    ['make todo', true],
-    ['Football', false],
-  ];
+
+  // List todoList = [
+  //   ['make todo', true],
+  //   ['Football', false],
+  // ];
 
   void checkBoxChanged(bool? value, int index) {
     setState(() {
-      todoList[index][1] = !todoList[index][1];
+      db.todoList[index][1] = !db.todoList[index][1];
     });
   }
 
   void saveNewTask() {
     setState(() {
-      todoList.add([_controler.text, false]);
+      db.todoList.add([_controler.text, false]);
       _controler.clear();
     });
     Navigator.of(context).pop();
@@ -44,7 +49,7 @@ class _HomePageState extends State<HomePage> {
 
   void deleteTask(int index) {
     setState(() {
-      todoList.removeAt(index);
+      db.todoList.removeAt(index);
     });
   }
 
@@ -61,11 +66,11 @@ class _HomePageState extends State<HomePage> {
         child: Icon(Icons.add),
       ),
       body: ListView.builder(
-        itemCount: todoList.length,
+        itemCount: db.todoList.length,
         itemBuilder: (context, index) {
           return TodoItems(
-            taskName: todoList[index][0],
-            taskCompleted: todoList[index][1],
+            taskName: db.todoList[index][0],
+            taskCompleted: db.todoList[index][1],
             onChanged: (value) => checkBoxChanged(value, index),
             deleteTask: (context) => deleteTask(index),
           );
